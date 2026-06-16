@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Command Canvas</title>
+    <style>
+        canvas { border: 1px solid #ccc; display: block; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h3>コマンドを入力してください（例: circle, rect）</h3>
+    <input type="text" id="commandInput" placeholder="circle または rect">
+    <button onclick="drawShape()">描画</button>
+
+    <canvas id="myCanvas" width="400" height="300"></canvas>
+
+    <script>
+        function drawShape() {
+            const canvas = document.getElementById('myCanvas');
+            const ctx = canvas.getContext('2d');
+            const command = document.getElementById('commandInput').value.trim().toLowerCase();
+
+            // 画面を一度クリア
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#3498db';
+
+            if (command === 'circle') {
+                // 円を描画
+                ctx.beginPath();
+                ctx.arc(200, 150, 50, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (command === 'rect') {
+                // 四角形を描画
+                ctx.fillRect(150, 100, 100, 100);
+            } else {
+                alert('対応していないコマンドです。「circle」か「rect」を入力してください。');
+            }
+        }
+    </script>
+</body>
+</html>
